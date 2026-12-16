@@ -1,14 +1,15 @@
-# Multimodal Skin Cancer Classification
+# DermaVision AI: Multimodal Skin Cancer Classification
 
 ### Deep Learning Solutions for Dermatological Image Analysis
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-ff4b4b)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![Vite](https://img.shields.io/badge/Vite%20%2B%20TypeScript-Frontend-646cff)
 ![Accuracy](https://img.shields.io/badge/Test%20Accuracy-83.57%25-brightgreen)
 ![ROC-AUC](https://img.shields.io/badge/Macro%20ROC--AUC-0.9805-brightgreen)
 
-A multimodal deep learning system that classifies **7 types of skin lesions** by combining **dermoscopic images** with **patient metadata** (age, sex and lesion location). The model fuses a **Vision Transformer (ViT)**, a **BiLSTM** and an **Attention** mechanism, and is served through an interactive web application.
+DermaVision AI is a full-stack deep learning application that classifies **7 types of skin lesions** by combining **dermoscopic images** with **patient metadata** (age, sex and lesion location). The model fuses a pretrained **Vision Transformer (ViT)**, a **BiLSTM** and an **Attention** mechanism. The app returns the predicted condition, a confidence score, the detected lesion region, an attention heatmap, a full class probability distribution and a downloadable report.
 
 > **Disclaimer:** This project is for research and educational purposes only. It is a decision-support prototype and is **not** a substitute for professional medical diagnosis.
 
@@ -26,23 +27,50 @@ A multimodal deep learning system that classifies **7 types of skin lesions** by
 8. [Project Structure](#project-structure)
 9. [Installation](#installation)
 10. [How to Run](#how-to-run)
-11. [Limitations and Future Work](#limitations-and-future-work)
-12. [References](#references)
-13. [Author](#author)
+11. [Troubleshooting](#troubleshooting)
+12. [Limitations and Future Work](#limitations-and-future-work)
+13. [References](#references)
+14. [Team and Author](#team-and-author)
 
 ---
 
 ## Demo
 
-The web app lets a user upload a skin lesion image, enter patient information (age, sex, lesion localization), and receive a prediction.
+### Home page: patient information and image upload
 
-![App Screenshot](outputs/app_screenshot.png)
+The user enters the patient details (ID, name, age, sex, lesion localization and clinical notes) and uploads a skin lesion image.
+
+![DermaVision home page](outputs/Dermavision_homepage.png)
+
+### Analysis result: predicted condition and confidence
+
+The result page shows the identified condition with a confidence score, the original image, the detected lesion region and the attention heatmap.
+
+![Analysis output](outputs/Output.png)
+
+### Attention heatmap: where the model looks
+
+The heatmap highlights the image regions that influenced the prediction, which makes the model easier to interpret.
+
+![Attention heatmap](outputs/Heatmap_screenshot.png)
+
+### Class probability distribution
+
+The app shows the probability of every one of the 7 classes, not only the top prediction.
+
+![Class probability distribution](outputs/Class_probablities_screenshot.png)
+
+### Generated report
+
+A structured analysis report is generated with the patient information, analysis result, risk level and clinical notes. (The screenshot uses sample data, not a real patient.)
+
+![Generated report](outputs/Report_screenshot.png)
 
 ---
 
 ## Problem Statement
 
-Skin cancer, including melanoma, is among the most common cancers, and early detection greatly improves outcomes. Dermatologists rely on both the **appearance of a lesion** and **patient context** such as age, sex and body location. Most automated systems use images alone. This project addresses that gap with a **multimodal** model that uses both sources of information, and handles the heavy **class imbalance** found in real dermatology data.
+Skin cancer, including melanoma, is among the most common cancers, and early detection greatly improves outcomes. Dermatologists consider both the **appearance of a lesion** and **patient context** such as age, sex and body location. Most automated systems use images alone. This project addresses that gap with a **multimodal** model that uses both sources of information, and it handles the heavy **class imbalance** found in real dermatology data.
 
 ---
 
@@ -51,10 +79,12 @@ Skin cancer, including melanoma, is among the most common cancers, and early det
 - **Multimodal learning:** image features and patient metadata are fused before classification.
 - **Hybrid architecture:** pretrained Vision Transformer + BiLSTM + Attention.
 - **Robust preprocessing:** hair removal, data augmentation and class-imbalance handling.
-- **Explainability utilities** to help interpret model predictions (`utils/explainability.py`).
+- **Explainability:** attention heatmap and detected lesion region (`utils/explainability.py`).
+- **Full class probabilities:** confidence for all 7 lesion classes.
 - **Input image validation** before prediction (`backend/image_validation.py`).
-- **Report generation** support in the backend (`backend/report.py`).
-- **Interactive Streamlit app** plus a FastAPI backend and a Vite + TypeScript frontend.
+- **Report generation:** downloadable structured analysis report (`backend/report.py`).
+- **Analysis history:** previous analyses can be reviewed in the app.
+- **Full-stack app:** FastAPI backend with a Vite + TypeScript frontend, plus a lightweight Streamlit demo.
 
 ---
 
@@ -67,7 +97,7 @@ Evaluated on a held-out test set of HAM10000:
 | **Test Accuracy** | **83.57%** |
 | **Macro ROC-AUC** | **0.9805** |
 
-Macro ROC-AUC averages the ROC-AUC of each class equally, so rare classes count as much as common ones. This makes it a stricter and fairer measure than accuracy on an imbalanced dataset. Result figures are available in the [`outputs/`](outputs) folder.
+Macro ROC-AUC averages the ROC-AUC of each class equally, so rare classes count as much as common ones. This makes it a stricter and fairer measure than accuracy on an imbalanced dataset.
 
 ---
 
@@ -119,12 +149,12 @@ The raw images are **not included** in this repository because of their size. Do
 
 | Area | Tools |
 |---|---|
-| Language | Python |
+| Language | Python, TypeScript |
 | Deep learning | PyTorch, Vision Transformer, BiLSTM, Attention |
 | Image processing | OpenCV |
-| Web app | Streamlit |
 | Backend API | FastAPI, Uvicorn, ReportLab |
 | Frontend | Vite, TypeScript |
+| Lightweight demo | Streamlit |
 | Dataset | HAM10000 |
 
 ---
@@ -133,10 +163,11 @@ The raw images are **not included** in this repository because of their size. Do
 
 ```
 Major-project/
-├── app.py                # Streamlit web application
-├── model.py              # Model definition (ViT + BiLSTM + Attention + metadata fusion)
+├── app.py                # Streamlit demo application
+├── model.py              # Model definition and checkpoint loading
 ├── predict.py            # Inference / prediction logic
 ├── test_model.py         # Quick model test script
+├── requirements.txt      # Python dependencies
 ├── skinlesion.png        # Sample image
 ├── test_skin_lesion.png  # Sample test image
 ├── backend/              # FastAPI backend
@@ -144,7 +175,7 @@ Major-project/
 │   ├── image_validation.py   # Validates uploaded images
 │   ├── report.py         # Report generation
 │   └── requirements.txt  # Backend dependencies
-├── frontend/             # Vite + TypeScript frontend
+├── frontend/             # Vite + TypeScript frontend (DermaVision AI)
 │   ├── src/              # Source code
 │   ├── public/           # Static assets
 │   ├── index.html
@@ -153,13 +184,15 @@ Major-project/
 ├── models/
 │   └── multimodal_vit_bilstm_skin_cancer.pth   # Trained weights (Git LFS)
 ├── utils/
-│   └── explainability.py # Model explainability helpers
-└── outputs/              # Result figures and evaluation outputs
+│   └── explainability.py # Heatmap / explainability helpers
+└── outputs/              # Screenshots and result images
 ```
 
 ---
 
 ## Installation
+
+**Prerequisites:** Python 3.x, Node.js (LTS), Git and Git LFS.
 
 **1. Clone the repository** (Git LFS is needed to download the model weights):
 
@@ -186,37 +219,51 @@ pip install -r requirements.txt
 pip install -r backend/requirements.txt
 ```
 
-**4. (Optional) Install frontend dependencies:**
+**4. Install frontend dependencies:**
 
 ```bash
 cd frontend
 npm install
+cd ..
 ```
 
 ---
 
 ## How to Run
 
-**Streamlit app (main demo):**
+The full DermaVision AI app needs the **backend** and the **frontend** running at the same time, in two separate terminals.
+
+**Terminal 1: backend (from the project root folder):**
 
 ```bash
-streamlit run app.py
+uvicorn backend.main:app --port 8000
 ```
 
-Then open the local URL shown in the terminal, upload a skin lesion image, enter the patient details, and view the prediction.
+Wait for `Application startup complete`.
 
-**FastAPI backend (optional):**
-
-```bash
-uvicorn backend.main:app --reload
-```
-
-**Frontend (optional):**
+**Terminal 2: frontend:**
 
 ```bash
 cd frontend
 npm run dev
 ```
+
+Then open **http://localhost:5173** in your browser, fill in the patient information, upload a skin lesion image and run the analysis.
+
+**Optional: lightweight Streamlit demo:**
+
+```bash
+streamlit run app.py
+```
+
+---
+
+## Troubleshooting
+
+- **"Failed to fetch" in the app:** the backend is not running. Start Terminal 1 first and check that `http://localhost:8000/docs` opens.
+- **`npm` blocked in PowerShell ("running scripts is disabled"):** use Command Prompt, or run `npm.cmd run dev`.
+- **Model loading error (`UnpicklingError`, "invalid load key"):** the `.pth` file may be a Git LFS pointer instead of the real file. Run `git lfs pull` and check that the file is about 345 MB.
+- **PyTorch 2.6+ loading error:** newer PyTorch versions load checkpoints in a stricter mode. This project loads its own trusted checkpoint with `weights_only=False` in `model.py`. Only load model files from sources you trust.
 
 ---
 
@@ -236,9 +283,11 @@ npm run dev
 
 ---
 
-## Author
+## Team and Author
 
-**Anushka Khairnar**
-B.Tech, Artificial Intelligence and Data Science, Maharashtra Institute of Technology, Aurangabad
+Developed as a final-year team project by students of B.Tech in Artificial Intelligence and Data Science, Maharashtra Institute of Technology, Aurangabad.
 
+**Repository maintained by Anushka Khairnar**
 
+- GitHub: [anukhairnar30](https://github.com/anukhairnar30)
+- LinkedIn: [Anushka Khairnar](https://www.linkedin.com/in/anushka-khairnar-abb45028b/)
