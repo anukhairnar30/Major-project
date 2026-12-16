@@ -241,5 +241,4 @@ npm run dev
 **Anushka Khairnar**
 B.Tech, Artificial Intelligence and Data Science, Maharashtra Institute of Technology, Aurangabad
 
-- GitHub: [anukhairnar30](https://github.com/anukhairnar30)
-- LinkedIn: [Anushka Khairnar](https://www.linkedin.com/in/anushka-khairnar-abb45028b/)
+
