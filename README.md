@@ -290,4 +290,3 @@ Developed as a final-year team project by students of B.Tech in Artificial Intel
 **Repository maintained by Anushka Khairnar**
 
 - GitHub: [anukhairnar30](https://github.com/anukhairnar30)
-- LinkedIn: [Anushka Khairnar](https://www.linkedin.com/in/anushka-khairnar-abb45028b/)
